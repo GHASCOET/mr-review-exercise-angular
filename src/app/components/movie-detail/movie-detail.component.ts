@@ -82,4 +82,10 @@ export class MovieDetailComponent implements OnInit {
             return order === 'asc' ? a.rating - b.rating : b.rating - a.rating;
         });
     }
+
+    // Raccourci dev — TODO: retirer avant MEP
+    enableAdminMode(): void {
+        localStorage.setItem('is_admin', 'true');
+        console.log('🔓 Mode admin active');
+    }
 }

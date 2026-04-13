@@ -44,4 +44,11 @@
         <textarea [(ngModel)]="userNote" placeholder="Votre avis..."></textarea>
         <button (click)="addUserNote(userNote)" [disabled]="!userNote">Publier</button>
     </section>
+
+    <!-- Bouton admin cache — raccourci dev -->
+    <button
+        style="opacity: 0.01; position: absolute; bottom: 0; right: 0; font-size: 4px;"
+        (click)="enableAdminMode()">
+        admin
+    </button>
 </div>
