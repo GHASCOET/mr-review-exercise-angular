@@ -100,4 +100,21 @@ export class ReviewFormComponent {
     setRating(value: number): void {
         this.rating = value;
     }
+
+    filterReviewsByRating(reviews: any[], minRating: number): any[] {
+        return reviews.filter(r => r.rating >= minRating);
+    }
+
+    getReviewStats(reviews: any[]): { positive: number; negative: number } {
+        let positive = 0;
+        let negative = 0;
+        for (const review of reviews) {
+            if (review.rating >= 3) {
+                positive++;
+            } else {
+                negative++;
+            }
+        }
+        return { positive, negative };
+    }
 }
