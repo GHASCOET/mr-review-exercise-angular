@@ -18,6 +18,7 @@ export class MovieDetailComponent implements OnInit {
     reviews: any[] = [];
     isFavorite = false;
     userNote = '';
+    private refreshInterval: any;
 
     constructor(
         private movieService: MovieService,
@@ -36,6 +37,11 @@ export class MovieDetailComponent implements OnInit {
             });
 
         this.loadReviews();
+
+        // Rafraichir les avis toutes les 30 secondes
+        this.refreshInterval = setInterval(() => {
+            this.loadReviews();
+        }, 30000);
     }
 
     loadReviews(): void {
