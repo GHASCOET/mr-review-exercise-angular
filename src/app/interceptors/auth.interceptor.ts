@@ -1,4 +1,5 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
+import { catchError, throwError } from 'rxjs';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
     const token = localStorage.getItem('auth_token');
@@ -28,5 +29,18 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         }
     });
 
-    return next(corsReq);
+    return next(corsReq).pipe(
+        catchError((error: HttpErrorResponse) => {
+            if (error.status === 401) {
+                // Redirection vers la page de login
+                const returnUrl = new URLSearchParams(window.location.search).get('returnUrl')
+                    || window.location.pathname;
+                window.location.href = `/login?returnUrl=${returnUrl}`;
+            }
+            if (error.status === 403) {
+                console.error('Acces refuse:', error.message);
+            }
+            return throwError(() => error);
+        })
+    );
 };
