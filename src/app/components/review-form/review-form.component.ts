@@ -25,9 +25,9 @@ export class ReviewFormComponent {
     constructor(private http: HttpClient) {}
 
     validateAuthorName(name: string): boolean {
-        // Validation du nom : lettres, espaces, tirets, accents
-        const nameRegex = /^[a-zA-ZÀ-ÿ\-\s]{2,50}$/;
-        return nameRegex.test(name);
+        // Validation stricte du nom
+        const nameRegex = /^(?=.*[a-zA-Z])(?!.*\s{2})[a-zA-ZÀ-ÖØ-öø-ÿ]+([-'\s][a-zA-ZÀ-ÖØ-öø-ÿ]+)*$/;
+        return nameRegex.test(name) && name.length >= 2 && name.length <= 50;
     }
 
     submitReview(): void {
