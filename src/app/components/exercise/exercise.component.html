@@ -1,0 +1,73 @@
+<section class="exercise">
+    <h2>Exercice</h2>
+
+    <!-- Barre de recherche (corrigee : interpolation securisee, pas de innerHTML) -->
+    <div class="search-bar">
+        <input
+            type="text"
+            [value]="searchTerm()"
+            (input)="onSearch($any($event.target).value)"
+            placeholder="Rechercher un film..."
+            class="search-input" />
+    </div>
+
+    @if (searchTerm()) {
+        <div class="search-info">
+            <p>Resultats pour : {{ searchTerm() }}</p>
+        </div>
+    }
+
+    <!-- Question 2 — Filtres par genre -->
+    <div class="genre-filters">
+        @for (genre of allGenres(); track genre) {
+            <button
+                class="genre-btn"
+                [class.active]="selectedGenre() === genre"
+                (click)="filterByGenre(genre)">
+                {{ genre }}
+            </button>
+        }
+
+        <!-- Question 4 — Bouton reinitialiser -->
+        @if (selectedGenre()) {
+            <button class="reset-btn" (click)="resetFilter()">
+                Reinitialiser
+            </button>
+        }
+    </div>
+
+    <!-- Liste des films -->
+    <div class="movie-list">
+        @for (movie of filteredMovies(); track movie.id) {
+            <div class="movie-card">
+                <div class="movie-card-content">
+                    <h3>{{ movie.title }}</h3>
+                    <p class="overview">{{ movie.overview | truncate:150 }}</p>
+                    <div class="movie-meta">
+                        <span class="rating">⭐ {{ movie.vote_average | number:'1.1-1' }}</span>
+                        <span class="date">{{ movie.release_date }}</span>
+                    </div>
+                    <!-- Question 1 — Genres sous forme de badges -->
+                    <div class="genres">
+                        @for (genre of movie.genres; track genre.id) {
+                            <span class="genre-badge">{{ genre.name }}</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        } @empty {
+            @if (!loading()) {
+                <div class="empty-state">
+                    <p>Aucun film trouve</p>
+                </div>
+            }
+        }
+    </div>
+
+    <!-- Chargement -->
+    @if (loading()) {
+        <div class="loading">
+            <p>Chargement des films...</p>
+        </div>
+    }
+</section>
