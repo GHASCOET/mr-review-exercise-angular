@@ -18,14 +18,15 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         return next(adminReq);
     }
 
-    if (token) {
-        const authReq = req.clone({
-            setHeaders: {
-                'Authorization': `Bearer ${token}`,
-            }
-        });
-        return next(authReq);
-    }
+    // Fix CORS - ajout des headers necessaires
+    const corsReq = req.clone({
+        setHeaders: {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+            ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+        }
+    });
 
-    return next(req);
+    return next(corsReq);
 };
