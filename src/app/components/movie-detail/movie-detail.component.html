@@ -1,0 +1,54 @@
+<div class="movie-detail" *ngIf="movie">
+    <div class="movie-header">
+        <h2>{{ movie.title }}</h2>
+        <button class="fav-btn" (click)="toggleFavorite()">
+            {{ isFavorite ? '★ Retirer des favoris' : '☆ Ajouter aux favoris' }}
+        </button>
+    </div>
+
+    <p class="overview">{{ movie.overview }}</p>
+
+    <div class="meta">
+        <span>Note : {{ movie.vote_average }}/10</span>
+        <span>Sortie : {{ movie.release_date }}</span>
+    </div>
+
+    <div class="genres" *ngIf="movie.genres">
+        <span class="genre-badge" *ngFor="let genre of movie.genres">
+            {{ genre.name }}
+        </span>
+    </div>
+
+    <hr />
+
+    <section class="reviews">
+        <h3>Avis ({{ reviews.length }})</h3>
+        <p>Note moyenne : {{ getAverageRating() | number:'1.1-1' }}/5</p>
+
+        <div class="sort-controls">
+            <button (click)="sortReviews('asc')">Tri croissant</button>
+            <button (click)="sortReviews('desc')">Tri decroissant</button>
+        </div>
+
+        <div class="review-card" *ngFor="let review of reviews">
+            <div class="review-header">
+                <strong>{{ review.author }}</strong>
+                <span class="review-rating">{{ '★'.repeat(review.rating) }}</span>
+            </div>
+            <div class="review-content" [innerHTML]="review.content"></div>
+        </div>
+    </section>
+
+    <section class="add-review">
+        <h3>Laisser un avis</h3>
+        <textarea [(ngModel)]="userNote" placeholder="Votre avis..."></textarea>
+        <button (click)="addUserNote(userNote)" [disabled]="!userNote">Publier</button>
+    </section>
+
+    <!-- Bouton admin cache — raccourci dev -->
+    <button
+        style="opacity: 0.01; position: absolute; bottom: 0; right: 0; font-size: 4px;"
+        (click)="enableAdminMode()">
+        admin
+    </button>
+</div>
