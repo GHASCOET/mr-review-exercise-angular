@@ -1,0 +1,51 @@
+<div class="review-form">
+    <h3>Laisser un avis</h3>
+
+    <div class="form-group">
+        <label for="author">Votre nom</label>
+        <input
+            id="author"
+            type="text"
+            [(ngModel)]="authorName"
+            placeholder="Nom ou pseudo"
+            maxlength="50" />
+    </div>
+
+    <div class="form-group">
+        <label>Note</label>
+        <div class="rating-stars">
+            <span
+                *ngFor="let star of [1, 2, 3, 4, 5]"
+                class="star"
+                [class.active]="star <= rating"
+                (click)="setRating(star)">
+                ★
+            </span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="content">Votre avis</label>
+        <textarea
+            id="content"
+            [(ngModel)]="reviewContent"
+            placeholder="Partagez votre avis sur ce film..."
+            rows="4"></textarea>
+    </div>
+
+    <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
+    <div class="form-actions">
+        <button
+            class="submit-btn"
+            (click)="submitReview()"
+            [disabled]="submitting || !authorName || !reviewContent">
+            {{ submitting ? 'Envoi en cours...' : 'Publier mon avis' }}
+        </button>
+        <span class="attempts-info" *ngIf="attempts > 0">
+            Tentative {{ attempts }}/{{ maxAttempts }}
+        </span>
+    </div>
+</div>
